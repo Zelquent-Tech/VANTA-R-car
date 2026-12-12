@@ -1,0 +1,47 @@
+/* Real-time 3D NSX viewer + the 3D / Photos switch. Scoped under .nsx; the photographic viewer's CSS is untouched. */
+
+/* ---------- Header: mode switch next to Close ---------- */
+.nsx-actions{display:flex;align-items:center;gap:12px}
+.nsx-mode{display:flex;border:1px solid rgba(255,255,255,.3);background:rgba(10,9,10,.55)}
+.nsx .nsx-mode button{min-width:0;padding:11px 16px;font-size:13px;font-weight:500;letter-spacing:.04em;background:none;border:0;color:var(--soft);transition:color .2s,background .2s,box-shadow .2s}
+.nsx .nsx-mode button:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nsx .nsx-mode button[aria-pressed=true]{color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 -2px 0 var(--red)}
+
+/* ---------- Stage ---------- */
+.nsx3d{position:absolute;inset:0;overflow:hidden}
+.nsx3d-canvas,.nsx3d-canvas>div{position:absolute;inset:0}
+.nsx3d canvas{display:block;touch-action:none;cursor:grab;outline:none}
+.nsx3d canvas:active{cursor:grabbing}
+
+.nsx3d-hint{position:absolute;left:var(--px);top:10px;font-size:11px;letter-spacing:.14em;color:var(--mute);pointer-events:none}
+.nsx3d-tools{position:absolute;top:6px;right:var(--px);display:flex;gap:6px}
+.nsx .nsx3d-tools button{width:44px;height:44px;display:grid;place-items:center;padding:0;background:rgba(10,9,10,.55);border:1px solid rgba(255,255,255,.22);color:var(--soft);transition:border-color .2s,color .2s,background .2s}
+.nsx .nsx3d-tools button:hover{color:#fff;border-color:#fff;background:rgba(255,255,255,.08)}
+.nsx3d .nsx3d-views{position:absolute;left:0;right:0;bottom:6px;margin:0;padding:0 8px;max-width:none;justify-self:auto;background:linear-gradient(to top,rgba(0,0,0,.35),transparent)}
+.nsx3d-note{position:absolute;left:50%;top:58px;transform:translateX(-50%);max-width:min(92%,560px);padding:10px 16px;font-size:12.5px;line-height:1.5;text-align:center;color:var(--soft);background:rgba(10,9,10,.8);border:1px solid rgba(224,26,48,.5)}
+
+/* ---------- Loading ---------- */
+.nsx3d-load{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:13px;letter-spacing:.16em;color:var(--soft);transition:opacity .6s ease,visibility .6s}
+.nsx3d-load.done{opacity:0;visibility:hidden;pointer-events:none}
+.nsx3d-bar{display:block;width:min(240px,56vw);height:2px;background:rgba(255,255,255,.14);overflow:hidden}
+.nsx3d-bar i{display:block;height:100%;background:var(--red);transform-origin:left;transition:transform .25s ease}
+.nsx3d-load small{font-size:11px;letter-spacing:.2em;color:var(--mute)}
+
+/* ---------- Fallback ---------- */
+.nsx3d-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.nsx .nsx3d-btn{min-height:44px;padding:11px 20px;font-size:13px;font-weight:500;letter-spacing:.04em;background:rgba(10,9,10,.55);border:1px solid rgba(255,255,255,.3);transition:border-color .2s,background .2s}
+.nsx .nsx3d-btn:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.nsx .nsx3d-btn-primary{background:var(--red);border-color:var(--red)}
+.nsx .nsx3d-btn-primary:hover{background:#f02a40;border-color:#f02a40}
+.nsx .nsx-empty p.nsx3d-dev{margin-top:18px;max-width:60ch;font-size:11px;letter-spacing:.04em;color:var(--mute)}
+
+@media(max-width:600px){
+  .nsx-actions{gap:8px}
+  .nsx .nsx-mode button{padding:10px 12px;font-size:12px}
+  .nsx3d-hint{display:none}
+  .nsx3d-tools{top:4px;gap:4px}
+  .nsx3d .nsx3d-views{justify-content:flex-start;justify-content:safe center;overflow-x:auto;scrollbar-width:none;padding:0 12px}
+  .nsx3d .nsx3d-views::-webkit-scrollbar{display:none}
+  .nsx3d-note{top:54px}
+}
+@media(prefers-reduced-motion:reduce){.nsx3d-load,.nsx3d-bar i{transition:none!important}}

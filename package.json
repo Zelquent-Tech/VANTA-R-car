@@ -1,0 +1,22 @@
+{
+  "name": "vanta-r",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "predev": "node scripts/nsx-manifest.mjs && node scripts/nsx-model-check.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/nsx-manifest.mjs && node scripts/nsx-model-check.mjs",
+    "build": "next build",
+    "start": "next start",
+    "nsx:assets": "node scripts/nsx-manifest.mjs --report",
+    "nsx:model": "node scripts/nsx-model-check.mjs --report"
+  },
+  "dependencies": {
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.182.0"
+  }
+}

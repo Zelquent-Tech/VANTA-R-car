@@ -1,0 +1,152 @@
+/* NSX photographic configurator. Everything is scoped under .nsx. */
+.nsx{--pad:clamp(20px,3vw,44px);--px:max(var(--pad),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  --pb:calc(clamp(28px,4.5vh,44px) + env(safe-area-inset-bottom,0px));
+  --red:#e01a30;--ink:#f6f1ef;--soft:#cfc7c5;--mute:#a8a09e;--line:rgba(255,255,255,.14);
+  position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;
+  color:var(--ink);background:#050404;overflow:hidden;font-family:inherit;width:100%;max-width:100vw}
+.nsx *{box-sizing:border-box;min-width:0}
+.nsx .nsx-swatch,.nsx .nsx-angles button,.nsx .nsx-close{min-width:0}
+.nsx button{font:inherit;color:inherit;cursor:pointer}
+.nsx button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* ---------- Cinematic environment ---------- */
+.nsx-ambient{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.nsx-ambient i{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+.nsx-ambient i.on{opacity:1}
+/* each tone: overhead spotlight + floor glow + base */
+.nsx-ambient i[data-tone="valencia-red-pearl"]{background:
+  radial-gradient(ellipse 55% 42% at 50% 0%,rgba(255,235,230,.1),transparent 70%),
+  radial-gradient(ellipse 52% 16% at 50% 76%,rgba(190,24,44,.32),transparent 72%),
+  radial-gradient(ellipse 80% 60% at 50% 58%,rgba(110,14,28,.3),transparent 72%),
+  linear-gradient(#0a0607,#030203)}
+.nsx-ambient i[data-tone="130r-white"]{background:
+  radial-gradient(ellipse 55% 42% at 50% 0%,rgba(255,255,255,.2),transparent 70%),
+  radial-gradient(ellipse 52% 16% at 50% 76%,rgba(205,220,236,.22),transparent 72%),
+  radial-gradient(ellipse 80% 60% at 50% 58%,rgba(160,175,192,.16),transparent 72%),
+  linear-gradient(#30343a,#13161a)}
+.nsx-ambient i[data-tone="berlina-black"]{background:
+  radial-gradient(ellipse 55% 42% at 50% 0%,rgba(255,255,255,.1),transparent 70%),
+  radial-gradient(ellipse 52% 16% at 50% 76%,rgba(150,155,162,.2),transparent 72%),
+  radial-gradient(ellipse 80% 60% at 50% 58%,rgba(90,94,100,.14),transparent 72%),
+  linear-gradient(#1c1d20,#060607)}
+.nsx-ambient i[data-tone="nouvelle-blue-pearl"]{background:
+  radial-gradient(ellipse 55% 42% at 50% 0%,rgba(190,215,255,.12),transparent 70%),
+  radial-gradient(ellipse 52% 16% at 50% 76%,rgba(52,110,230,.3),transparent 72%),
+  radial-gradient(ellipse 80% 60% at 50% 58%,rgba(30,70,170,.24),transparent 72%),
+  linear-gradient(#0b162c,#07090d)}
+.nsx-ambient i[data-tone="source-silver-metallic"]{background:
+  radial-gradient(ellipse 55% 42% at 50% 0%,rgba(255,255,255,.15),transparent 70%),
+  radial-gradient(ellipse 52% 16% at 50% 76%,rgba(210,214,220,.22),transparent 72%),
+  radial-gradient(ellipse 80% 60% at 50% 58%,rgba(170,175,182,.14),transparent 72%),
+  linear-gradient(#26272a,#0c0c0e)}
+/* shared: crimson horizon hairline + edge vignette */
+.nsx-ambient::before{content:"";position:absolute;left:8%;right:8%;top:76%;height:1px;background:linear-gradient(90deg,transparent,rgba(224,26,48,.6) 50%,transparent);opacity:.55}
+.nsx-ambient::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 120% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.6) 100%)}
+
+/* ---------- Header ---------- */
+.nsx-top{position:relative;top:auto;left:auto;right:auto;z-index:2;display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:16px;height:100px;padding:24px var(--px)}
+.nsx-brand{display:flex;align-items:center;gap:18px;min-width:0}
+.nsx-wordmark{font-size:21px;font-weight:300;letter-spacing:.34em;white-space:nowrap}
+.nsx-divider{width:1px;height:18px;background:var(--line)}
+.nsx-model{font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
+.nsx-close{display:flex;align-items:center;gap:10px;padding:11px 18px;font-size:13px;font-weight:500;letter-spacing:.04em;background:rgba(10,9,10,.55);border:1px solid rgba(255,255,255,.3);transition:border-color .2s,background .2s}
+.nsx-close:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+
+/* ---------- Stage ---------- */
+.nsx-stage{position:relative;z-index:1;min-height:0;min-width:0;display:grid;place-items:center;padding:0 clamp(0px,2vw,32px);container-type:size}
+.nsx-frame{position:relative;width:min(100%,calc((100dvh - 290px) * 16 / 9));width:min(100cqw,calc(100cqh * 16 / 9));aspect-ratio:16/9;max-height:100%}
+/* real photographs fade softly into the environment at their edges (the car sits well inside) */
+.nsx-frame[data-photo]{-webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+.nsx-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nsx-photo{object-fit:contain;opacity:0;transition:opacity .6s ease}
+.nsx-photo.in{opacity:1}
+.nsx-skeleton{position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.05) 40%,transparent 60%);background-size:220% 100%;animation:nsx-shimmer 1.8s linear infinite}
+@keyframes nsx-shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+
+/* ---------- Empty / error state ---------- */
+.nsx-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:0}
+.nsx-empty::before{content:"";position:absolute;left:50%;top:50%;width:min(62%,520px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,transparent 38%,rgba(255,255,255,.05) 38.4%,transparent 39.2%,transparent 56%,rgba(255,255,255,.035) 56.4%,transparent 57.2%,transparent 74%,rgba(224,26,48,.14) 74.4%,transparent 75.2%);pointer-events:none}
+.nsx-empty>*{position:relative}
+.nsx-empty-icon{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;color:var(--ink);border:1px solid rgba(255,255,255,.28);background:radial-gradient(circle,rgba(255,255,255,.08),rgba(255,255,255,.01));box-shadow:0 0 0 7px rgba(255,255,255,.03),0 0 40px rgba(224,26,48,.14)}
+.nsx-empty-eyebrow{margin-top:26px;font-size:11px;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:var(--mute)}
+.nsx-empty h3{margin-top:10px;font-size:clamp(20px,2.4vw,30px);font-weight:300;letter-spacing:.06em}
+.nsx-empty p{margin-top:14px;max-width:44ch;font-size:14px;line-height:1.7;color:var(--soft)}
+.nsx-empty[data-tone="error"] .nsx-empty-icon{border-color:rgba(224,26,48,.6)}
+
+/* ---------- Dock ---------- */
+.nsx-dock{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:0 var(--px) var(--pb);background:linear-gradient(to top,rgba(0,0,0,.55),transparent)}
+.nsx-angles{display:flex;justify-content:center;justify-self:center;gap:2px;max-width:100%}
+.nsx-angles button{position:relative;min-height:46px;padding:12px 20px;font-size:13px;font-weight:500;letter-spacing:.06em;white-space:nowrap;background:none;border:0;color:var(--soft);transition:color .2s,background .2s}
+.nsx-angles button::after{content:"";position:absolute;left:20px;right:20px;bottom:4px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:center;transition:transform .3s ease}
+.nsx-angles button:hover:not(:disabled){color:#fff;background:rgba(255,255,255,.06)}
+.nsx-angles button:hover:not(:disabled)::after{transform:scaleX(.35);background:rgba(255,255,255,.7)}
+.nsx-angles button[aria-pressed=true]{color:#fff;font-weight:600}
+.nsx-angles button[aria-pressed=true]::after{transform:scaleX(1);background:var(--red)}
+.nsx-angles button:disabled{color:#9a9290;cursor:not-allowed}
+.nsx-angles button[aria-pressed=true]:disabled{color:#fff}
+.nsx-long{display:none}
+
+.nsx-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:clamp(16px,3vw,32px);padding-top:16px;border-top:1px solid var(--line)}
+.nsx-info{flex:0 1 auto;min-width:0}.nsx-paint{flex:none}
+.nsx-info h2{font-size:14px;font-weight:500;letter-spacing:.28em;text-transform:uppercase}
+.nsx-info dl{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:12px}
+.nsx-info dl div{padding-left:14px;border-left:1px solid var(--line)}
+.nsx-info dl div:first-child{padding-left:0;border-left:0}
+.nsx-info dt{font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.nsx-info dd{margin-top:4px;font-size:14px;font-weight:400;color:var(--ink);white-space:nowrap}
+
+.nsx-paint{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.nsx-eyebrow{font-size:10px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.nsx-swatches{display:flex;gap:2px;margin:0 -9px 0 0}
+.nsx-swatch{position:relative;width:48px;height:48px;display:grid;place-items:center;background:none;border:0;border-radius:50%}
+.nsx-swatch span{display:block;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 -6px 10px rgba(0,0,0,.25),inset 0 4px 8px rgba(255,255,255,.14);transition:transform .25s ease,box-shadow .25s ease}
+.nsx-swatch:hover:not(:disabled) span{transform:scale(1.12)}
+.nsx-swatch[aria-pressed=true] span{transform:scale(1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),0 0 0 3px #060505,0 0 0 5px var(--red)}
+.nsx-swatch:disabled{cursor:not-allowed}
+.nsx-swatch[data-off] span{opacity:.62}
+.nsx-swatch[data-off]::after{content:"";position:absolute;width:38px;height:38px;border-radius:50%;border:1px dashed rgba(255,255,255,.32);pointer-events:none}
+.nsx-swatch[aria-pressed=true]::after{display:none}
+.nsx-colour-name{font-size:14px;font-weight:500;letter-spacing:.08em;text-align:right}
+.nsx-colour-name em{display:block;margin-top:3px;font-style:normal;font-size:11px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+
+/* ---------- Wide desktop: full angle names ---------- */
+@media(min-width:1200px){.nsx-short{display:none}.nsx-long{display:inline}}
+
+/* ---------- Tablet / small laptop: same layout, tighter ---------- */
+@media(max-width:1100px){.nsx-top{height:auto}}
+/* ---------- Narrow: information stacks under the paint selector, both centred ---------- */
+@media(max-width:720px){
+  .nsx-bottom{flex-direction:column-reverse;align-items:center;gap:14px}
+  .nsx-paint{align-items:center}.nsx-colour-name{text-align:center}
+  .nsx-swatches{margin:0}
+  .nsx-info{text-align:center;max-width:100%}.nsx-info dl{justify-content:center}
+}
+/* ---------- Mobile ---------- */
+@media(max-width:600px){
+  .nsx{--pad:16px;--pb:calc(24px + env(safe-area-inset-bottom,0px))}
+  .nsx-top{padding:14px var(--px)}
+  .nsx-wordmark{font-size:16px;letter-spacing:.28em}
+  .nsx-divider,.nsx-model{display:none}
+  .nsx-close{padding:10px 14px;font-size:12px}
+  .nsx-stage{padding:0}
+  .nsx-frame{width:100%;width:min(100cqw,calc(100cqh * 16 / 9))}
+  .nsx-empty{padding:16px}.nsx-empty-icon{width:52px;height:52px}.nsx-empty-eyebrow{margin-top:18px;font-size:10px}
+  .nsx-empty p{font-size:13px}
+  .nsx-dock{gap:8px}
+  .nsx-angles{justify-content:flex-start;justify-content:safe center;justify-self:stretch;max-width:none;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--px) * -1);padding:0 var(--px)}
+  .nsx-angles::-webkit-scrollbar{display:none}
+  .nsx-angles button{flex:none;padding:12px 10px;font-size:12.5px;letter-spacing:.02em}
+  .nsx-angles button::after{left:10px;right:10px}
+  .nsx-bottom{gap:16px;padding-top:12px}
+  .nsx-swatch{width:44px;height:44px}.nsx-swatch span{width:26px;height:26px}.nsx-swatch[data-off]::after{width:34px;height:34px}
+  .nsx-info{width:100%}
+  .nsx-info h2{font-size:12px;letter-spacing:.22em}
+  .nsx-info dl{flex-wrap:nowrap;gap:0 12px;margin-top:8px;justify-content:center}.nsx-info dl div{padding-left:10px;text-align:left}
+  .nsx-info dt{font-size:9px;letter-spacing:.16em}.nsx-info dd{font-size:12px;white-space:normal}
+}
+/* very narrow phones: let the three spec cells wrap rather than squeeze */
+@media(max-width:380px){.nsx-info dl{flex-wrap:wrap;gap:8px 12px}.nsx-info dt{letter-spacing:.12em}
+  .nsx-angles button{padding:12px 6px;font-size:12px;letter-spacing:0}.nsx-angles button::after{left:6px;right:6px}}
+@media(max-height:620px) and (min-width:601px){.nsx-top{height:auto;padding-top:14px;padding-bottom:6px}.nsx-frame{width:min(100%,calc((100dvh - 250px) * 16 / 9));width:min(100cqw,calc(100cqh * 16 / 9))}.nsx-dock{--pb:calc(20px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){.nsx *,.nsx-ambient i{transition:none!important;animation:none!important}}

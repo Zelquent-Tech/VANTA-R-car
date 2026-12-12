@@ -1,0 +1,4 @@
+Draco GLTF decoder (draco_decoder.js / draco_decoder.wasm / draco_wasm_wrapper.js)
+Copied unmodified from three@0.187.0 (examples/jsm/libs/draco/gltf).
+Google Draco is licensed under the Apache License 2.0: https://github.com/google/draco/blob/main/LICENSE
+Served locally so the 3D viewer never needs a third-party CDN. It is only downloaded if the NSX GLB uses Draco compression.
